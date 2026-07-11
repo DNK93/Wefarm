@@ -1,0 +1,490 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmFresh — Premium Agricultural Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBg: '#0F172A',
+                        brandSurface: '#1E293B',
+                        brandSurfaceHover: '#334155',
+                        brandPrimary: '#10B981',
+                        brandPrimaryHover: '#059669',
+                        brandTextSec: '#94A3B8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0F172A;
+            color: #F8FAFC;
+            scroll-behavior: smooth;
+        }
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .premium-card {
+            background: #1E293B;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .premium-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-40 h-16 flex items-center justify-between px-6 lg:px-16">
+        <div class="flex items-center gap-2">
+            <span class="text-xl font-bold tracking-tight text-brandPrimary flex items-center gap-1">
+                🥬 FarmFresh
+            </span>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="#marketplace" class="text-sm font-medium text-brandTextSec hover:text-white transition">Browse</a>
+            <a href="#cart-section" class="relative text-sm font-medium bg-brandSurface px-4 py-2 rounded-full border border-white/10 hover:border-brandPrimary/40 transition">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </a>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-20 px-6 max-w-5xl mx-auto text-center">
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent mb-6">
+            Fresh Farm Produce <br class="hidden md:inline">Direct From Farmers
+        </h1>
+        <p class="text-base md:text-lg text-brandTextSec max-w-2xl mx-auto mb-10 leading-relaxed">
+            Buy today for immediate standard delivery, or reserve your fresh batches before harvest at highly discounted rates while funding our local growers.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href="#marketplace" class="w-full sm:w-auto px-8 py-3.5 bg-brandPrimary hover:bg-brandPrimaryHover text-brandBg font-semibold rounded-xl transition duration-200 shadow-lg shadow-brandPrimary/20 text-center">
+                Browse Produce
+            </a>
+            <a href="#rules" class="w-full sm:w-auto px-8 py-3.5 bg-brandSurface hover:bg-brandSurfaceHover text-white font-medium rounded-xl border border-white/10 transition text-center">
+                Learn How It Works
+            </a>
+        </div>
+    </section>
+
+    <main id="marketplace" class="px-6 lg:px-16 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-12">
+        
+        <div class="premium-card rounded-2xl overflow-hidden flex flex-col p-5" id="prod-tomatoes">
+            <div class="h-48 rounded-xl overflow-hidden relative mb-5 bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&q=80&w=600" alt="Tomatoes" class="w-full h-full object-cover">
+                <span class="absolute top-3 right-3 bg-brandBg/80 backdrop-blur-sm text-brandPrimary text-xs font-semibold px-2.5 py-1 rounded-full border border-brandPrimary/30">🍅 Fresh Harvest</span>
+            </div>
+            
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold tracking-tight text-white product-name">Tomatoes</h3>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2 text-xs text-brandTextSec mb-6 border-b border-white/5 pb-4">
+                <div>📅 Harvest: <span class="text-white font-medium harvest-date">25 July</span></div>
+                <div class="text-right">⏰ Closing: <span class="text-white font-medium closing-date">22 July</span></div>
+            </div>
+
+            <div class="space-y-4 mb-6 flex-grow">
+                <div class="flex items-center justify-between bg-brandBg/40 p-3 rounded-xl border border-white/5">
+                    <div>
+                        <p class="text-sm font-semibold text-white">Full Basket</p>
+                        <p class="text-xs text-brandPrimary font-medium">₦9,000</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="updateQty('tomatoes', 'full', -1)" class="w-8 h-8 rounded-lg bg-brandBg border border-white/10 hover:border-white/30 flex items-center justify-center font-bold text-lg select-none">-</button>
+                        <span id="qty-tomatoes-full" class="w-6 text-center font-semibold text-sm">0</span>
+                        <button onclick="updateQty('tomatoes', 'full', 1)" class="w-8 h-8 rounded-lg bg-brandBg border border-white/10 hover:border-white/30 flex items-center justify-center font-bold text-lg select-none">+</button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between bg-brandBg/40 p-3 rounded-xl border border-white/5">
+                    <div>
+                        <p class="text-sm font-semibold text-white">Half Basket</p>
+                        <p class="text-xs text-brandPrimary font-medium">₦5,000</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="updateQty('tomatoes', 'half', -1)" class="w-8 h-8 rounded-lg bg-brandBg border border-white/10 hover:border-white/30 flex items-center justify-center font-bold text-lg select-none">-</button>
+                        <span id="qty-tomatoes-half" class="w-6 text-center font-semibold text-sm">0</span>
+                        <button onclick="updateQty('tomatoes', 'half', 1)" class="w-8 h-8 rounded-lg bg-brandBg border border-white/10 hover:border-white/30 flex items-center justify-center font-bold text-lg select-none">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="handleBuyNow('tomatoes')" class="py-3 bg-white hover:bg-slate-100 text-brandBg font-bold text-sm rounded-xl transition">
+                    Buy Now
+                </button>
+                <button onclick="handleReserveInit('tomatoes')" class="py-3 bg-brandSurface border border-brandPrimary/40 hover:bg-brandSurfaceHover text-brandPrimary font-bold text-sm rounded-xl transition">
+                    Reserve
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <section id="rules" class="px-6 max-w-3xl mx-auto mt-20">
+        <div class="bg-brandSurface/40 border border-white/5 rounded-2xl p-6">
+            <h4 class="text-lg font-bold text-white mb-3 flex items-center gap-2">💡 Understanding Your Options</h4>
+            <div class="grid md:grid-cols-2 gap-4 text-sm text-brandTextSec">
+                <div class="bg-brandBg/40 p-4 rounded-xl">
+                    <span class="text-white font-semibold block mb-1 text-xs tracking-wider uppercase">⚡ Buy Now</span>
+                    Standard active market prices. Dispatched instantly, reaching your specified address within 24 hours.
+                </div>
+                <div class="bg-brandBg/40 p-4 rounded-xl border border-brandPrimary/20">
+                    <span class="text-brandPrimary font-semibold block mb-1 text-xs tracking-wider uppercase">💎 Reserve System</span>
+                    Pre-order crops while still growing. Offers highly discounted pricing for helping secure the farmer's initial overhead investment. Deliveries occur directly after harvest.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cart-section" class="px-6 lg:px-16 max-w-7xl mx-auto mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <div class="lg:col-span-7 space-y-6">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                Shopping Cart <span class="text-xs bg-slate-800 text-brandTextSec px-2.5 py-1 rounded-full" id="cart-indicator-label">Empty</span>
+            </h2>
+            
+            <div id="cart-container" class="space-y-4">
+                <p id="cart-empty-state" class="text-brandTextSec text-sm italic py-8 border border-dashed border-white/10 rounded-xl text-center">
+                    Your shopping cart is currently empty. Adjust quantities above and click "Buy Now".
+                </p>
+            </div>
+
+            <div class="bg-brandSurface p-6 rounded-2xl border border-white/5 space-y-3 text-sm">
+                <div class="flex justify-between text-brandTextSec">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">₦0</span>
+                </div>
+                <div class="flex justify-between text-brandTextSec">
+                    <span>Delivery Fee</span>
+                    <span id="summary-delivery">₦0</span>
+                </div>
+                <div class="h-px bg-white/5 my-2"></div>
+                <div class="flex justify-between text-white text-base font-bold">
+                    <span>Grand Total</span>
+                    <span id="summary-grandtotal" class="text-brandPrimary">₦0</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="checkout-section" class="lg:col-span-5 bg-brandSurface p-6 lg:p-8 rounded-2xl border border-white/5 h-fit">
+            <h2 class="text-2xl font-bold tracking-tight text-white mb-6">Checkout Details</h2>
+            
+            <form id="checkout-form" onsubmit="executeCheckout(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-medium text-brandTextSec mb-1.5 uppercase tracking-wider">Full Name</label>
+                    <input type="text" required id="form-name" placeholder="John Doe" class="w-full bg-brandBg border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandPrimary transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-brandTextSec mb-1.5 uppercase tracking-wider">Phone Number</label>
+                    <input type="tel" required id="form-phone" placeholder="07012345678" class="w-full bg-brandBg border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandPrimary transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-brandTextSec mb-1.5 uppercase tracking-wider">Delivery Address</label>
+                    <input type="text" required id="form-address" placeholder="12 Farm Road" class="w-full bg-brandBg border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandPrimary transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-brandTextSec mb-1.5 uppercase tracking-wider">City</label>
+                    <input type="text" required id="form-city" placeholder="Lagos" class="w-full bg-brandBg border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandPrimary transition">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-medium text-brandTextSec mb-2 uppercase tracking-wider">Payment Method</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="bg-brandBg border border-white/10 rounded-xl p-3 flex items-center gap-2 cursor-pointer select-none border-brandPrimary/60">
+                            <input type="radio" name="payment" value="Card" checked class="accent-brandPrimary">
+                            <span class="text-sm font-medium text-white">Card</span>
+                        </label>
+                        <label class="bg-brandBg border border-white/10 rounded-xl p-3 flex items-center gap-2 cursor-pointer select-none">
+                            <input type="radio" name="payment" value="Transfer" class="accent-brandPrimary">
+                            <span class="text-sm font-medium text-white">Transfer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-brandPrimary hover:bg-brandPrimaryHover text-brandBg font-bold py-4 rounded-xl transition duration-200 text-sm mt-4">
+                    Place Buy Now Order
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <div id="reserve-modal" class="fixed inset-0 bg-brandBg/80 backdrop-blur-sm z-50 items-center justify-center p-4 hidden">
+        <div class="bg-brandSurface w-full max-w-md rounded-2xl border border-white/10 p-6 shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="modal-card">
+            <h3 class="text-xl font-bold text-white mb-2">💎 Reserve Summary</h3>
+            <p class="text-xs text-brandTextSec mb-6">Review your pre-harvest reservation conditions before connecting to secure your slots.</p>
+
+            <div class="space-y-4 bg-brandBg/50 p-4 rounded-xl border border-white/5 text-sm mb-6">
+                <div class="flex justify-between"><span class="text-brandTextSec">Product:</span><span id="res-modal-product" class="font-bold text-white"></span></div>
+                <div class="flex justify-between"><span class="text-brandTextSec">Full Basket Qty:</span><span id="res-modal-full-qty" class="text-white"></span></div>
+                <div class="flex justify-between"><span class="text-brandTextSec">Half Basket Qty:</span><span id="res-modal-half-qty" class="text-white"></span></div>
+                <div class="flex justify-between"><span class="text-brandTextSec">Harvest Window:</span><span id="res-modal-harvest" class="text-white"></span></div>
+                <div class="flex justify-between"><span class="text-brandTextSec">Closing Deadline:</span><span id="res-modal-closing" class="text-red-400"></span></div>
+                <div class="h-px bg-white/5 my-2"></div>
+                <div class="flex justify-between text-base font-bold"><span class="text-white">Est. Total:</span><span id="res-modal-total" class="text-brandPrimary"></span></div>
+            </div>
+
+            <div class="space-y-3 mb-6">
+                <input type="text" id="res-cust-name" placeholder="Your Full Name" class="w-full bg-brandBg border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brandPrimary">
+                <input type="tel" id="res-cust-phone" placeholder="Your Phone Number" class="w-full bg-brandBg border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brandPrimary">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeReserveModal()" class="py-3 bg-brandBg hover:bg-slate-800 text-white font-medium text-sm rounded-xl border border-white/10 transition">
+                    Back
+                </button>
+                <button onclick="confirmReservePayload()" class="py-3 bg-brandPrimary hover:bg-brandPrimaryHover text-brandBg font-bold text-sm rounded-xl transition">
+                    Confirm Reserve
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Core state database definition matching catalog architecture rules
+        const productsCatalog = {
+            tomatoes: {
+                name: "Tomatoes",
+                harvestDate: "25 July",
+                closingDate: "22 July",
+                prices: {
+                    buyNowFull: 9000,
+                    buyNowHalf: 5000,
+                    reserveFull: 7500,  // Pre-harvest calculations are cheaper
+                    reserveHalf: 4000
+                },
+                currentSelection: { full: 0, half: 0 }
+            }
+        };
+
+        let shoppingCart = [];
+
+        // Quantity selector engine
+        function updateQty(productId, size, variance) {
+            const product = productsCatalog[productId];
+            if (!product) return;
+
+            let target = product.currentSelection[size] + variance;
+            if (target < 0) target = 0;
+            
+            product.currentSelection[size] = target;
+            document.getElementById(`qty-${productId}-${size}`).innerText = target;
+        }
+
+        // Buy Now Logic Thread
+        function handleBuyNow(productId) {
+            const product = productsCatalog[productId];
+            const select = product.currentSelection;
+
+            if (select.full === 0 && select.half === 0) {
+                alert("Please add at least 1 item before checking out.");
+                return;
+            }
+
+            // Calculations for baseline values
+            const calculatedCost = (select.full * product.prices.buyNowFull) + (select.half * product.prices.buyNowHalf);
+            
+            const cartItem = {
+                id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(),
+                productKey: productId,
+                name: product.name,
+                purchaseType: "Buy Now",
+                fullQty: select.full,
+                halfQty: select.half,
+                cost: calculatedCost
+            };
+
+            shoppingCart.push(cartItem);
+            renderCartUI();
+
+            // Auto scrolling smooth actions directly to the form
+            document.getElementById('cart-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Processing global structures for the Cart Layout Engine
+        function renderCartUI() {
+            const container = document.getElementById('cart-container');
+            const fallback = document.getElementById('cart-empty-state');
+            const counter = document.getElementById('cart-count');
+            const label = document.getElementById('cart-indicator-label');
+            
+            // Clear current operational list
+            const targetedItems = container.querySelectorAll('.cart-rendered-item');
+            targetedItems.forEach(el => el.remove());
+
+            if (shoppingCart.length === 0) {
+                fallback.style.display = 'block';
+                counter.innerText = '0';
+                label.innerText = 'Empty';
+                updatePricingLedger(0);
+                return;
+            }
+
+            fallback.style.display = 'none';
+            counter.innerText = shoppingCart.reduce((sum, item) => sum + item.fullQty + item.halfQty, 0);
+            label.innerText = `${shoppingCart.length} Batch(es)`;
+
+            let runningSubtotal = 0;
+
+            shoppingCart.forEach(item => {
+                runningSubtotal += item.cost;
+                const row = document.createElement('div');
+                row.className = "cart-rendered-item bg-brandBg/60 p-4 rounded-xl border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+                row.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-white text-base">${item.name}</span>
+                            <span class="text-[10px] font-semibold tracking-wider bg-brandPrimary/10 border border-brandPrimary/30 text-brandPrimary px-2 py-0.5 rounded-full uppercase">${item.purchaseType}</span>
+                        </div>
+                        <p class="text-xs text-brandTextSec mt-1">
+                            Allocations: ${item.fullQty > 0 ? `${item.fullQty} Full Basket` : ''} 
+                            ${item.fullQty > 0 && item.halfQty > 0 ? '& ' : ''} 
+                            ${item.halfQty > 0 ? `${item.halfQty} Half Basket` : ''}
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-6">
+                        <span class="text-sm font-bold text-white">₦${item.cost.toLocaleString()}</span>
+                        <button onclick="removeCartItem('${item.id}')" class="text-xs text-red-400 hover:text-red-300 font-medium transition underline bg-transparent border-0 cursor-pointer">Delete</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            updatePricingLedger(runningSubtotal);
+        }
+
+        function removeCartItem(itemId) {
+            shoppingCart = shoppingCart.filter(item => item.id !== itemId);
+            renderCartUI();
+        }
+
+        function updatePricingLedger(subtotal) {
+            const delivery = subtotal > 0 ? 2500 : 0; // Flat-rate systemic evaluation
+            const grandTotal = subtotal + delivery;
+
+            document.getElementById('summary-subtotal').innerText = `₦${subtotal.toLocaleString()}`;
+            document.getElementById('summary-delivery').innerText = `₦${delivery.toLocaleString()}`;
+            document.getElementById('summary-grandtotal').innerText = `₦${grandTotal.toLocaleString()}`;
+        }
+
+        // Reservation Target Scope
+        let activeReservationTarget = null;
+
+        function handleReserveInit(productId) {
+            const product = productsCatalog[productId];
+            const select = product.currentSelection;
+
+            if (select.full === 0 && select.half === 0) {
+                alert("Please add at least 1 item to make a reservation.");
+                return;
+            }
+
+            activeReservationTarget = productId;
+
+            // Configure calculated elements utilizing reserve variants pricing matrices
+            const estTotal = (select.full * product.prices.reserveFull) + (select.half * product.prices.reserveHalf);
+
+            document.getElementById('res-modal-product').innerText = product.name;
+            document.getElementById('res-modal-full-qty').innerText = select.full;
+            document.getElementById('res-modal-half-qty').innerText = select.half;
+            document.getElementById('res-modal-harvest').innerText = product.harvestDate;
+            document.getElementById('res-modal-closing').innerText = product.closingDate;
+            document.getElementById('res-modal-total').innerText = `₦${estTotal.toLocaleString()}`;
+
+            // Trigger animation structures
+            const modal = document.getElementById('reserve-modal');
+            const card = document.getElementById('modal-card');
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeReserveModal() {
+            const modal = document.getElementById('reserve-modal');
+            const card = document.getElementById('modal-card');
+            card.classList.remove('scale-100', 'opacity-100');
+            card.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                activeReservationTarget = null;
+            }, 300);
+        }
+
+        // Confirmation engine connecting data blocks over WhatsApp integration hooks
+        function confirmReservePayload() {
+            const name = document.getElementById('res-cust-name').value.trim();
+            const phone = document.getElementById('res-cust-phone').value.trim();
+
+            if (!name || !phone) {
+                alert("Please fill out your contact details to generate reservation tracking.");
+                return;
+            }
+
+            const product = productsCatalog[activeReservationTarget];
+            const select = product.currentSelection;
+            const estTotal = (select.full * product.prices.reserveFull) + (select.half * product.prices.reserveHalf);
+
+            // Payload composition processing rules
+            const message = `FarmFresh Reservation\n\n` +
+                            `Customer Name:\n${name}\n\n` +
+                            `Phone:\n${phone}\n\n` +
+                            `Product:\n${product.name}\n\n` +
+                            `Full Basket:\n${select.full}\n\n` +
+                            `Half Basket:\n${select.half}\n\n` +
+                            `Total:\n₦${estTotal.toLocaleString()}\n\n` +
+                            `Harvest Date:\n${product.harvestDate}\n\n` +
+                            `Reserve Date:\n${product.closingDate}`;
+
+            const waNumber = "2347014872650";
+            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+            
+            window.open(url, '_blank');
+            closeReserveModal();
+        }
+
+        // Buy Now Standard form validation engine execution sequence
+        function executeCheckout(event) {
+            event.preventDefault();
+            if (shoppingCart.length === 0) {
+                alert("Your cart is empty. Nothing to check out.");
+                return;
+            }
+
+            const name = document.getElementById('form-name').value.trim();
+            const phone = document.getElementById('form-phone').value.trim();
+            const address = document.getElementById('form-address').value.trim();
+            const city = document.getElementById('form-city').value.trim();
+            const method = document.querySelector('input[name="payment"]:checked').value;
+
+            alert(`Thank you, ${name}! Your Buy Now order has been initialized via standard API channels processing. Check your console log for operational payload targets.`);
+            
+            console.log("Processed Buy Now Pipeline Success Payload:", {
+                customer: { name, phone, address, city },
+                items: shoppingCart,
+                paymentMethod: method,
+                timestamp: new Date().toISOString()
+            });
+
+            // Flush arrays out post operational verification execution loop
+            shoppingCart = [];
+            renderCartUI();
+            document.getElementById('checkout-form').reset();
+        }
+    </script>
+</body>
+</html>
